@@ -41,27 +41,37 @@
           {% for tas in tasks %}
           <div class="card m-1">
             <div class="card-body">
-              {{ tas.task }}
+              {{ tas.task }} - PK ={{ tas.pk }}
               <span style="position: relative; float: right">
-                <a class="btn btn-success"><i class="fa fa-check"></i> Mark as Done</a>
-                <a class="btn btn-danger"><i class="fa fa-trash"></i></a>
-                <a class="btn btn-primary"><i class="fa fa-pencil"></i></a>
+                <a href='{% url "MarkAsDone" tas.pk %}' class="btn btn-success"><i class="fa fa-check"></i> Mark as Done</a>
+                <a href='{% url "DeleteTask" tas.pk %}' class="btn btn-danger"><i class="fa fa-trash"></i></a>
+                <a href='{% url "EditTask" tas.pk %}' class="btn btn-primary"><i class="fa fa-pencil"></i></a>
               </span>
             </div>
           </div>
           {% endfor %}
         </div>
+        
         <div class="col-md-5 col-lg-5">
           <h5>Completed Tasks</h5>
           <!-- List of all the tasks that have completed -->
+          {% for tas in completed_tasks  %}
           <div class="card m-1">
-            <div class="card-body">This is the completed task.</div>
+            <div class="card-body">
+              {{ tas.task }}
+              <span style="position: relative; float: right">
+                <a href='{% url "MarkAsUndone" tas.pk %}' class="btn btn-warning"><i class="fa fa-times"></i> Mark as undone</a>
+              </span>
+            </div>
+            
           </div>
+          {% endfor %}
         </div>
+        
       </div>
       <div class="row">
         <div
-          class="col-md-6 col-lg-6 p-0"
+          class="col-md-6 col-lg-6 p-0 "
           style="position: absolute; bottom: 50px"
         >
           <!-- To Do Form -->
